@@ -1,80 +1,216 @@
 # CHARMS-Cross-lingual-Harm-Analysis-Risk-Monitoring-Support
-CHARMS 
-Cross-lingual Harm Analysis, Risk Monitoring & Support System
+# CHARMS
+## Cross-lingual Harm Analysis, Risk Monitoring & Support System
 
-A bilingual (English + Hinglish) cyberbullying detection and mental health harm prediction framework built for Indian social media context.
+A cross-lingual Natural Language Processing (NLP) framework for cyberbullying detection, mental health harm prediction, cumulative risk monitoring, and intervention recommendation in the Indian social media context.
 
+---
 
-Overview
-CHARMS is an NLP-based early warning system that goes beyond simple cyberbullying detection. It analyzes social media posts, predicts the mental health harm associated with detected cyberbullying, tracks cumulative risk over time, and suggests real-world interventions — all in both English and Hinglish.
+# Overview
 
-Novel Contributions
+CHARMS (Cross-lingual Harm Analysis, Risk Monitoring & Support System) is an NLP-based early warning framework that extends conventional cyberbullying detection by estimating the potential psychological impact of abusive online interactions.
 
-Bilingual Detection — First system to combine English + Hinglish cyberbullying detection in a single model
-Harm Mapping — Maps detected cyberbullying category to specific mental health outcomes (Depression, Anxiety, Social Withdrawal, Self Esteem)
-Cumulative Early Warning Score — Tracks a user's exposure to cyberbullying over time and raises alerts before crisis hits
-Intervention Suggestion — Automatically recommends actions and real Indian helpline resources based on detected harm type
+The framework identifies cyberbullying in both English and Hinglish social media posts, predicts associated mental health risks, monitors cumulative exposure over time, and recommends appropriate interventions based on the detected level of harm.
 
+The project is designed specifically for multilingual Indian social media environments, where users frequently switch between English and Hinglish.
 
-Project Structure
+---
+
+# Motivation
+
+Most existing cyberbullying detection systems stop at classifying abusive content. However, prolonged exposure to cyberbullying can have severe psychological consequences including depression, anxiety, reduced self-esteem, and social withdrawal.
+
+CHARMS aims to bridge this gap by introducing an early warning framework that not only detects cyberbullying but also estimates its possible mental health impact and recommends timely interventions.
+
+---
+
+# Key Contributions
+
+- Cross-lingual cyberbullying detection for English and Hinglish text
+- Mental health harm prediction based on detected cyberbullying categories
+- Cumulative risk scoring using a user's historical exposure
+- Early warning system for identifying high-risk users
+- Intervention recommendation framework with Indian support resources
+
+---
+
+# Project Structure
+
+```text
 CHARMS/
+│
 ├── data/
-│   ├── cyberbullying_tweets.csv       # Raw English dataset
-│   ├── cleaned_data.csv               # Preprocessed dataset
+│   ├── cyberbullying_tweets.csv
+│   └── cleaned_data.csv
+│
 ├── model/
-│   ├── model.pkl                      # English Logistic Regression model
-│   ├── vectorizer.pkl                 # English TF-IDF vectorizer
-│   ├── model_bilingual.pkl            # English + Hinglish model
-│   └── vectorizer_bilingual.pkl       # Bilingual TF-IDF vectorizer
+│   ├── model.pkl
+│   ├── vectorizer.pkl
+│   ├── model_bilingual.pkl
+│   └── vectorizer_bilingual.pkl
+│
 ├── notebooks/
-│   ├── 01_data_exploration.ipynb      # Dataset analysis and visualization
-│   ├── 02_data_cleaning.ipynb         # Text preprocessing pipeline
-│   ├── 03_model_training.ipynb        # 4 model comparison and selection
-│   ├── 04_harm_prediction.ipynb       # Mental health harm mapping
-│   ├── 05_hinglish.ipynb              # Hinglish dataset + bilingual model
-│   └── 06_early_warning.ipynb         # Cumulative risk + intervention system
+│   ├── 01_data_exploration.ipynb
+│   ├── 02_data_cleaning.ipynb
+│   ├── 03_model_training.ipynb
+│   ├── 04_harm_prediction.ipynb
+│   ├── 05_hinglish.ipynb
+│   └── 06_early_warning.ipynb
+│
+└── README.md
+```
 
-Notebooks Walkthrough
-NotebookDescription01Exploratory data analysis — 47,692 tweets, 6 categories, balanced distribution02Text cleaning — remove URLs, mentions, hashtags, special characters03Train and compare Logistic Regression, Naive Bayes, Linear SVM, Decision Tree04Map cyberbullying type to mental health impact scores and visualize05Create Hinglish dataset, combine with English, train bilingual model06Simulate user post history, compute cumulative risk, suggest interventions
+---
 
-Model Performance
-ModelAccuracyLogistic Regression81.15%Linear SVM80.97%Decision Tree75.90%Naive Bayes75.49%Bilingual Model (English + Hinglish)81.18%
+# Workflow
 
-Harm Mapping Framework
-Cyberbullying TypeDepressionAnxietySocial WithdrawalSelf EsteemEthnicity85%75%90%50%Gender75%80%70%45%Religion70%65%80%60%Age65%60%75%55%Other60%65%70%50%
+```
+Social Media Posts
+        │
+        ▼
+Text Preprocessing
+        │
+        ▼
+TF-IDF Feature Extraction
+        │
+        ▼
+Cyberbullying Classification
+        │
+        ▼
+Mental Health Harm Prediction
+        │
+        ▼
+Cumulative Risk Assessment
+        │
+        ▼
+Early Warning Generation
+        │
+        ▼
+Intervention Recommendation
+```
 
-Early Warning Levels
-Cumulative ScoreWarning LevelAction0 - 50LOWMonitor50 - 100MEDIUMAlert user100 - 200HIGHRecommend counseling200+CRITICALImmediate intervention
+---
 
-Dataset
+# Notebook Description
 
-English: Cyberbullying Classification Dataset — 47,692 tweets
-Hinglish: Custom curated dataset — 30 annotated Hinglish sentences across 6 categories
+| Notebook | Description |
+|-----------|-------------|
+| 01_data_exploration.ipynb | Exploratory analysis of the cyberbullying dataset |
+| 02_data_cleaning.ipynb | Text preprocessing and feature preparation |
+| 03_model_training.ipynb | Training and comparison of machine learning models |
+| 04_harm_prediction.ipynb | Mental health harm mapping and visualization |
+| 05_hinglish.ipynb | Construction of bilingual dataset and model training |
+| 06_early_warning.ipynb | Risk monitoring and intervention recommendation |
 
+---
 
-Tech Stack
-ComponentTechnologyLanguagePython 3.10ML LibraryScikit-learnNLPTF-IDF VectorizerData ProcessingPandas, NumPyVisualizationMatplotlib, SeabornNotebook EnvironmentJupyter (VS Code)
+# Model Performance
 
-Installation
-bashgit clone https://github.com/ananyaprashasti15ui/CHARMS-Cross-lingual-Harm-Analysis-Risk-Monitoring-Support-System-NITP-Summer-Internship-Project
-cd CHARMS
+| Model | Accuracy |
+|--------|---------:|
+| Logistic Regression | **81.15%** |
+| Linear SVM | 80.97% |
+| Decision Tree | 75.90% |
+| Naive Bayes | 75.49% |
+| Bilingual Model | **81.18%** |
+
+Logistic Regression achieved the highest overall performance and was selected as the final baseline model. After incorporating Hinglish samples, the bilingual model maintained comparable performance while supporting multilingual classification.
+
+---
+
+# Harm Prediction Framework
+
+The predicted cyberbullying category is mapped to likely psychological outcomes.
+
+| Cyberbullying Category | Depression | Anxiety | Social Withdrawal | Self-Esteem |
+|-------------------------|-----------:|---------:|------------------:|------------:|
+| Ethnicity | 85% | 75% | 90% | 50% |
+| Gender | 75% | 80% | 70% | 45% |
+| Religion | 70% | 65% | 80% | 60% |
+| Age | 65% | 60% | 75% | 55% |
+| Other | 60% | 65% | 70% | 50% |
+
+---
+
+# Early Warning Framework
+
+A cumulative risk score is computed using a user's history of detected cyberbullying.
+
+| Score Range | Risk Level | Recommended Action |
+|-------------|------------|--------------------|
+| 0–50 | Low | Continue monitoring |
+| 51–100 | Moderate | Notify the user |
+| 101–200 | High | Recommend professional counselling |
+| Above 200 | Critical | Immediate intervention |
+
+---
+
+# Dataset
+
+### English Dataset
+
+- Cyberbullying Classification Dataset
+- 47,692 annotated tweets
+- Six cyberbullying categories
+
+### Hinglish Dataset
+
+- Custom annotated dataset
+- 30 manually labelled Hinglish sentences
+- Combined with English dataset for bilingual training
+
+---
+
+# Technologies Used
+
+| Component | Technology |
+|-----------|------------|
+| Programming Language | Python 3.10 |
+| Machine Learning | Scikit-learn |
+| Feature Extraction | TF-IDF Vectorizer |
+| Data Processing | Pandas, NumPy |
+| Visualization | Matplotlib, Seaborn |
+| Development Environment | Jupyter Notebook |
+
+---
+
+# Installation
+
+```bash
+git clone https://github.com/ananyaprashasti15ui/CHARMS-Cross-lingual-Harm-Analysis-Risk-Monitoring-Support-System-NITP-Summer-Internship-Project.git
+
+cd CHARMS-Cross-lingual-Harm-Analysis-Risk-Monitoring-Support-System-NITP-Summer-Internship-Project
+
 pip install pandas numpy scikit-learn matplotlib seaborn nltk jupyter ipykernel
+```
 
-Future Scope
+---
 
-Expand Hinglish dataset with 1000+ annotated samples
-Integrate transformer models (BERT, MuRIL) for better accuracy
-Add explainability using LIME/SHAP
-Real-time Twitter/Instagram API integration
-Deploy as web application with Flask
+# Future Work
 
+- Expand the Hinglish corpus with over 1,000 annotated samples
+- Integrate transformer-based models such as BERT, IndicBERT and MuRIL
+- Add explainable AI using LIME and SHAP
+- Deploy the framework as a web application
+- Integrate real-time social media APIs
+- Develop a dashboard for mental health monitoring
 
-Research Paper
+---
+
+# Research
+
 This project is being prepared for submission as:
 
-"CHARMS: A Cross-lingual Harm Analysis, Risk Monitoring and Support System for Cyberbullying Detection on Indian Social Media"
+**CHARMS: A Cross-lingual Harm Analysis, Risk Monitoring and Support System for Cyberbullying Detection on Indian Social Media**
 
+---
 
-Support Resources
-OrganizationContactiCall Helpline9152987821Vandrevala Foundation1860-2662-345Cyber Crime Portalcybercrime.gov.inNational Mental Health Helpline14416
+# Support Resources
+
+| Organization | Contact |
+|--------------|---------|
+| iCall | +91 9152987821 |
+| Vandrevala Foundation | 1860-2662-345 |
+| National Mental Health Helpline (Tele-MANAS) | 14416 |
+| National Cyber Crime Portal | https://cybercrime.gov.in |
 
